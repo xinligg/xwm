@@ -160,8 +160,9 @@ static const char *FALSE_VALUE = "false";
 static const char *TRUE_VALUE = "true";
 
 static const char * const CONFIG_FILES[] = {
-  "$XDG_CONFIG_HOME/xwm/xwmrc",
-  "$HOME/.config/xwm/xwmrc",
+  "$XDG_CONFIG_HOME/xwm/rc.xml",
+  "$HOME/.config/xwm/rc.xml",
+  "/etc/xdg/xwm/rc.xml",
   SYSTEM_CONFIG
 };
 static const unsigned CONFIG_FILE_COUNT = ARRAY_LENGTH(CONFIG_FILES);
