@@ -11,7 +11,7 @@ OBJECTS = action.o background.o binding.o border.o button.o client.o \
    default.o desktop.o dock.o event.o error.o font.o grab.o gradient.o \
    group.o help.o hint.o icon.o image.o lex.o main.o match.o menu.o misc.o \
    move.o outline.o pager.o parse.o place.o popup.o render.o resize.o \
-   root.o screen.o settings.o spacer.o swallow.o taskbar.o \
+   rootmenu.o screen.o settings.o spacer.o swallow.o taskbar.o \
    timing.o tray.o traybutton.o winmenu.o
 
 EXE = xwm
