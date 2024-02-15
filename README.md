@@ -26,7 +26,7 @@ Installation
 
  0. For building from the git repository, run "./autogen.sh".
  1. Run "./configure --help" for configuration options.
- 2. Run "./configure [options]"
+ 2. Run "./configure [options]", example: ./configure --prefix=/usr --sysconfdir=/etc
  3. Run "make" to build XWM.
  4. Run "make install" to install XWM.  Depending on where you are installing
     XWM, you may need to perform this step as root ("sudo make install").
