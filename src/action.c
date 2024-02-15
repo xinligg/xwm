@@ -9,7 +9,7 @@
 #include "xwm.h"
 #include "action.h"
 #include "tray.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "screen.h"
 #include "misc.h"
 #include "error.h"

@@ -31,7 +31,7 @@
 #include "pager.h"
 #include "swallow.h"
 #include "screen.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "desktop.h"
 #include "place.h"
 #include "clock.h"

@@ -16,7 +16,7 @@
 #include "binding.h"
 #include "button.h"
 #include "event.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "settings.h"
 #include "desktop.h"
 #include "parse.h"

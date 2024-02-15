@@ -12,7 +12,7 @@
 #include "lex.h"
 #include "settings.h"
 #include "menu.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "tray.h"
 #include "group.h"
 #include "misc.h"

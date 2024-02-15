@@ -1,5 +1,5 @@
 /**
- * @file root.h
+ * @file rootmenu.h
  * @author Joe Wingbermuehle
  * @author Xin Li
  *
@@ -7,8 +7,8 @@
  *
  */
 
-#ifndef ROOT_H
-#define ROOT_H
+#ifndef ROOTMENU_H
+#define ROOTMENU_H
 
 struct Menu;
 
@@ -67,5 +67,5 @@ void Exit(char confirm);
 /** Reload the menu. */
 void ReloadMenu(void);
 
-#endif /* ROOT_H */
+#endif /* ROOTMENU_H */
 

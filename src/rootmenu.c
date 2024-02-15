@@ -1,5 +1,5 @@
 /**
- * @file root.c
+ * @file rootmenu.c
  * @author Joe Wingbermuehle
  * @author Xin Li
  *
@@ -8,7 +8,7 @@
  */
 
 #include "xwm.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "menu.h"
 #include "client.h"
 #include "error.h"

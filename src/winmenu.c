@@ -16,7 +16,7 @@
 #include "event.h"
 #include "cursor.h"
 #include "misc.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "settings.h"
 
 static void CreateWindowLayerMenu(Menu *menu, ClientNode *np);

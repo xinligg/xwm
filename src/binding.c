@@ -15,7 +15,7 @@
 #include "command.h"
 #include "error.h"
 #include "misc.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "tray.h"
 
 #define MASK_NONE    0

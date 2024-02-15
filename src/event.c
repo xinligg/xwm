@@ -21,7 +21,7 @@
 #include "move.h"
 #include "place.h"
 #include "resize.h"
-#include "root.h"
+#include "rootmenu.h"
 #include "swallow.h"
 #include "taskbar.h"
 #include "timing.h"
