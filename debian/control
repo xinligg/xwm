@@ -1,0 +1,30 @@
+Source: xwm
+Section: x11
+Priority: optional
+Maintainer: xinli <xinligg@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libcairo2-dev,
+               libfribidi-dev,
+               libjpeg-dev | libjpeg9-dev,
+               libpng-dev,
+               librsvg2-dev,
+               libxext-dev,
+               libxft-dev,
+               libxinerama-dev,
+               libxmu-dev,
+               libxpm-dev,
+               libxrender-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://gitee.com/xinligg/xwm
+#Vcs-Browser: https://salsa.debian.org/debian/xwm
+#Vcs-Git: https://salsa.debian.org/debian/xwm.git
+
+Package: xwm
+Architecture: any
+Depends: rxvt-unicode | gnome-terminal | konsole | x-terminal-emulator,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: menu
+Suggests: x11-apps
+Description: XWM is a light-weight window manager for the X11 Window System.

@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+PACKAGE   = xwm
+PKGDIR    = $(CURDIR)/debian/$(PACKAGE)
+ETCDIR    = $(PKGDIR)/etc
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+# Upstream does not ship Makefile.am, disable automake from dh_autoreconf
+export AUTOMAKE = true
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	dh_auto_install
+	mkdir -p $(ETCDIR)/xdg/xwm
+	cp example.xwmrc $(ETCDIR)/xdg/xwm/rc.xml
+	touch $(ETCDIR)/xdg/xwm/autostart
+	chmod +x $(ETCDIR)/xdg/xwm/autostart
+	mkdir -p $(PKGDIR)/usr/share/xsessions/
+	cp xwm.desktop $(PKGDIR)/usr/share/xsessions/xwm.desktop
+
+override_dh_autoreconf:
+	sh autogen.sh
+	dh_autoreconf
+
+override_dh_auto_configure:
+	dh_auto_configure -- --sysconfdir=/etc
