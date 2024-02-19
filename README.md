@@ -1,7 +1,7 @@
 XWM (X light Window Manager)
 ==============================================================================
 
-XWM is a light-weight window manager forked from jwm for the X11 Window System.
+XWM is a light-weight window manager for the X11 Window System.
 
 Requirements
 ------------------------------------------------------------------------------
@@ -26,7 +26,7 @@ Installation
 
  0. For building from the git repository, run "./autogen.sh".
  1. Run "./configure --help" for configuration options.
- 2. Run "./configure [options]", example: ./configure --prefix=/usr --sysconfdir=/etc
+ 2. Run "./configure [options]"
  3. Run "make" to build XWM.
  4. Run "make install" to install XWM.  Depending on where you are installing
     XWM, you may need to perform this step as root ("sudo make install").

@@ -11,9 +11,9 @@
             xtrlock -b
         </Program>
         <Separator/>
-        <Program label=" 虚拟终端">sakura</Program>
-        <Program label=" 文件管理器">pcmanfm</Program>
-        <Program label=" 文本编辑器">leafpad</Program>
+        <Program label=" 虚拟终端">x-terminal-emulator</Program>
+        <Program label=" 文件管理器">thunar</Program>
+        <Program label=" 文本编辑器">mousepad</Program>
         <Program label=" 网络浏览器">firefox</Program>
         <Program label=" 虚拟机软件">virt-manager</Program>
         <Program label=" 图像处理软件">gimp</Program>
@@ -26,7 +26,7 @@
    </RootMenu>
 
    <!-- Additional tray attributes: autohide, width, border, layer, layout -->
-   <Tray x="0" y="-1" height="48">
+   <Tray x="0" y="-1" height="36">
 
       <!-- Additional TrayButton attribute: label -->
       <TrayButton icon="xwm.png">root:3</TrayButton>
