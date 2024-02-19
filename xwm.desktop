@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=xwm
+Comment=Minimalistic pure X11 window manager with menu/tray support
+Type=Application
+Terminal=False
+Exec=/usr/bin/xwm
+TryExec=xwm
+Icon=/usr/share/pixmaps/xwm.png
+Keywords=X11;floating;windowmanager;
+
+[Window Manager]
+SessionManaged=true
