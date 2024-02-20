@@ -17,8 +17,6 @@ Build-Depends: debhelper-compat (= 13),
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
 Homepage: https://gitee.com/xinligg/xwm
-#Vcs-Browser: https://salsa.debian.org/debian/xwm
-#Vcs-Git: https://salsa.debian.org/debian/xwm.git
 
 Package: xwm
 Architecture: any
@@ -27,4 +25,4 @@ Depends: rxvt-unicode | gnome-terminal | konsole | x-terminal-emulator,
          ${shlibs:Depends}
 Recommends: menu
 Suggests: x11-apps
-Description: XWM is a light-weight window manager for the X11 Window System.
+Description: light-weight window manager for the X11 Window System.
