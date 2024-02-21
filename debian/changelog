@@ -1,3 +1,9 @@
+xwm (1.0.0-2) unstable; urgency=medium
+
+  * Set default rc file to /etc/xdg/xwm/rc.xml
+
+ -- xinli <xinligg@gmail.com>  Wed, 21 Feb 2024 22:57:41 +0800
+
 xwm (1.0.0-1) unstable; urgency=medium
 
   * Initial release. 

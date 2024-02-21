@@ -15,10 +15,9 @@ override_dh_auto_install:
 	dh_auto_install
 	mkdir -p $(ETCDIR)/xdg/xwm
 	cp example.xwmrc $(ETCDIR)/xdg/xwm/rc.xml
-	touch $(ETCDIR)/xdg/xwm/autostart
-	chmod +x $(ETCDIR)/xdg/xwm/autostart
+	cp data/autostart $(ETCDIR)/xdg/xwm/autostart
 	mkdir -p $(PKGDIR)/usr/share/xsessions/
-	cp xwm.desktop $(PKGDIR)/usr/share/xsessions/xwm.desktop
+	cp data/xwm.desktop $(PKGDIR)/usr/share/xsessions/xwm.desktop
 
 override_dh_autoreconf:
 	sh autogen.sh

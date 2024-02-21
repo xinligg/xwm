@@ -26,3 +26,6 @@ Depends: rxvt-unicode | gnome-terminal | konsole | x-terminal-emulator,
 Recommends: menu
 Suggests: x11-apps
 Description: light-weight window manager for the X11 Window System.
+ Low resource Window manager ideal for older PCs. It uses a minimum of
+ external libraries, thus very little memory, includes virtual screens,
+ menubar and root-menu popup.
