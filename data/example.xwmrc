@@ -125,7 +125,7 @@
 
    <!-- Virtual Desktops -->
    <!-- Desktop tags can be contained within Desktops for desktop names. -->
-   <Desktops count="2" width="2" height="1">
+   <Desktops width="2" height="1">
 
       <!-- Default background. Note that a Background tag can be
            contained within a Desktop tag to give a specific background
