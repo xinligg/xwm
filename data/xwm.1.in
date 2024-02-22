@@ -1,0 +1,77 @@
+.\"
+.\" groff -man -Tascii jwm.1
+.\"
+.TH xwm 1 "@DATE@" "v@VERSION@"
+.SH NAME
+xwm \- Xinli's Window Manager
+.SH DESCRIPTION
+xwm option: \fB\-\-help\fR
+XWM v1.0.0 by XinLi
+compiled options: confirm fribidi icons jpeg nls png shape svg xbm xft xinerama xpm xrender
+system configuration: \fI\,/etc/system.xwmrc\/\fP
+usage: xwm [ options ]
+.TP
+\fB\-display\fR X
+Set the X display to use
+.TP
+\fB\-exit\fR
+Exit XWM (send _XWM_EXIT to the root)
+.TP
+\fB\-f\fR file
+Use specified configuration file
+.TP
+\fB\-h\fR
+Display this help message
+.TP
+\fB\-p\fR
+Parse the configuration file and exit
+.TP
+\fB\-reload\fR
+Reload menu (send _XWM_RELOAD to the root)
+.TP
+\fB\-restart\fR
+Restart XWM (send _XWM_RESTART to the root)
+.TP
+\fB\-v\fR
+Display version information
+.PP
+XWM v1.0.0 by XinLi
+compiled options: confirm fribidi icons jpeg nls png shape svg xbm xft xinerama xpm xrender
+system configuration: \fI\,/etc/system.xwmrc\/\fP
+usage: xwm [ options ]
+.TP
+\fB\-display\fR X
+Set the X display to use
+.TP
+\fB\-exit\fR
+Exit XWM (send _XWM_EXIT to the root)
+.TP
+\fB\-f\fR file
+Use specified configuration file
+.TP
+\fB\-h\fR
+Display this help message
+.TP
+\fB\-p\fR
+Parse the configuration file and exit
+.TP
+\fB\-reload\fR
+Reload menu (send _XWM_RELOAD to the root)
+.TP
+\fB\-restart\fR
+Restart XWM (send _XWM_RESTART to the root)
+.TP
+\fB\-v\fR
+Display version information
+.SH "SEE ALSO"
+The full documentation for
+.B xwm
+is maintained as a Texinfo manual.  If the
+.B info
+and
+.B xwm
+programs are properly installed at your site, the command
+.IP
+.B info xwm
+.PP
+should give you access to the complete manual.

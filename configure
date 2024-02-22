@@ -9205,7 +9205,7 @@ SYSCONF="$SYSCONF"
 PACKAGE="$PACKAGE"
 
 
-ac_config_files="$ac_config_files po/Makefile.in Makefile src/Makefile contrib/Makefile"
+ac_config_files="$ac_config_files po/Makefile.in Makefile src/Makefile contrib/Makefile data/xwm.1"
 
 cat >confcache <<\_ACEOF
 # This file is a shell script that caches the results of configure
@@ -9913,6 +9913,7 @@ do
     "Makefile") CONFIG_FILES="$CONFIG_FILES Makefile" ;;
     "src/Makefile") CONFIG_FILES="$CONFIG_FILES src/Makefile" ;;
     "contrib/Makefile") CONFIG_FILES="$CONFIG_FILES contrib/Makefile" ;;
+    "data/xwm.1") CONFIG_FILES="$CONFIG_FILES data/xwm.1" ;;
 
   *) as_fn_error $? "invalid argument: \`$ac_config_target'" "$LINENO" 5;;
   esac

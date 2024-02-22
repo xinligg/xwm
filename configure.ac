@@ -551,6 +551,7 @@ AC_OUTPUT(
    Makefile
    src/Makefile
    contrib/Makefile
+   data/xwm.1
 )
 
 ############################################################################

@@ -14,14 +14,18 @@ install: all
 	$(MAKE) -C po install
 	$(MAKE) -C contrib install
 	install -d -m 0755 $(SYSCONF)
-	install -m 644 example.xwmrc $(SYSCONF)/system.xwmrc
+	install -m 644 data/example.xwmrc $(SYSCONF)/system.xwmrc
+	install -d -m 0755 $(MANDIR)/man1
+	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 
 install-strip: all install-conf
 	$(MAKE) -C src install-strip
 	$(MAKE) -C po install-strip
 	$(MAKE) -C contrib install
 	install -d -m 0755 $(SYSCONF)
-	install -m 644 example.xwmrc $(SYSCONF)/system.xwmrc
+	install -m 644 data/example.xwmrc $(SYSCONF)/system.xwmrc
+	install -d -m 0755 $(MANDIR)/man1
+	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 	install -d -m 0755 $(ICONDIR)
 
 uninstall:
