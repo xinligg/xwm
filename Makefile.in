@@ -13,8 +13,8 @@ install: all
 	$(MAKE) -C src install
 	$(MAKE) -C po install
 	$(MAKE) -C contrib install
-	install -d -m 0755 $(SYSCONF)
-	install -m 644 data/example.xwmrc $(SYSCONF)/system.xwmrc
+	install -d -m 0755 $(SYSCONF)/xdg/xwm
+	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
 	install -d -m 0755 $(MANDIR)/man1
 	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 
@@ -22,8 +22,8 @@ install-strip: all install-conf
 	$(MAKE) -C src install-strip
 	$(MAKE) -C po install-strip
 	$(MAKE) -C contrib install
-	install -d -m 0755 $(SYSCONF)
-	install -m 644 data/example.xwmrc $(SYSCONF)/system.xwmrc
+	install -d -m 0755 $(SYSCONF)/xdg/xwm
+	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
 	install -d -m 0755 $(MANDIR)/man1
 	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 	install -d -m 0755 $(ICONDIR)
@@ -50,6 +50,7 @@ clean:
 
 distclean: clean
 	rm -f *[~#] config.cache config.log config.status config.h
+	rm -f Makefile src/Makefile data/xwm.1
 	rm -fr autom4te.cache
 	rm -f Makefile.bak src/Makefile.bak
 
