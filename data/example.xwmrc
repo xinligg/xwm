@@ -46,8 +46,6 @@
 
       <Clock></Clock>
 
-      <TrayButton icon="showdesktop.svg">showdesktop</TrayButton>
-
    </Tray>
 
    <!-- Visual Styles -->
@@ -133,8 +131,9 @@
            contained within a Desktop tag to give a specific background
            for that desktop.
 	   "command", "gradient", "image", "scale", "solid", "tile"
-       -->
+
       <Background type="image">/usr/share/backgrounds/default.png</Background>
+       -->
 
    </Desktops>
 
