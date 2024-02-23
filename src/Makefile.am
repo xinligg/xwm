@@ -16,8 +16,6 @@ OBJECTS = action.o background.o binding.o border.o button.o client.o \
 
 EXE = xwm
 
-.SUFFIXES: .o .h .c
-
 all: $(EXE)
 
 install: all
