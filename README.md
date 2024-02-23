@@ -31,6 +31,15 @@ Installation
  4. Run "make install" to install XWM.  Depending on where you are installing
     XWM, you may need to perform this step as root ("sudo make install").
 
+Arch Linux
+------------------------------------------------------------------------------
+
+Installation via [AUR](https://aur.archlinux.org/packages/xwm-git) or [self-sourcing](https://github.com/taotieren/aur-repo)
+
+```bash
+yay -Syu xwm-git
+```
+
 License
 ------------------------------------------------------------------------------
 See LICENSE for GPLv2 license information.
