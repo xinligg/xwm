@@ -1,6 +1,7 @@
 PACKAGE = xwm
 SYSCONF = $(DESTDIR)@SYSCONF@
 MANDIR = $(DESTDIR)@MANDIR@
+DATADIR = $(DESTDIR)@DATADIR@
 ICONDIR = $(DESTDIR)@ICONDIR@
 VERSION ?= @VERSION@
 USE_NLS = @USE_NLS@
@@ -16,6 +17,9 @@ install: all
 	$(MAKE) -C contrib install
 	install -d -m 0755 $(SYSCONF)/xdg/xwm
 	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
+	install -m 755 data/autostart $(SYSCONF)/xdg/xwm/autostart
+	install -d -m 0755 $(DATADIR)/xsessions
+	install -m 644 data/xwm.desktop $(DATADIR)/xsessions/xwm.desktop
 	install -d -m 0755 $(MANDIR)/man1
 	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 
@@ -25,6 +29,9 @@ install-strip: all install-conf
 	$(MAKE) -C contrib install
 	install -d -m 0755 $(SYSCONF)/xdg/xwm
 	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
+	install -m 755 data/autostart $(SYSCONF)/xdg/xwm/autostart
+	install -d -m 0755 $(DATADIR)/xsessions
+	install -m 644 data/xwm.desktop $(DATADIR)/xsessions/xwm.desktop
 	install -d -m 0755 $(MANDIR)/man1
 	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
 	install -d -m 0755 $(ICONDIR)
