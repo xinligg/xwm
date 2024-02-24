@@ -13,10 +13,6 @@ export AUTOMAKE = true
 
 override_dh_auto_install:
 	dh_auto_install
-	mkdir -p $(ETCDIR)/xdg/xwm
-	cp data/autostart $(ETCDIR)/xdg/xwm/autostart
-	mkdir -p $(PKGDIR)/usr/share/xsessions/
-	cp data/xwm.desktop $(PKGDIR)/usr/share/xsessions/xwm.desktop
 
 override_dh_autoreconf:
 	sh autogen.sh
@@ -24,3 +20,5 @@ override_dh_autoreconf:
 
 override_dh_auto_configure:
 	dh_auto_configure -- --sysconfdir=/etc
+	make update-po
+	make update-gmo
