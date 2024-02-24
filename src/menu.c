@@ -30,9 +30,11 @@
 #define MENU_BORDER_SIZE   1
 
 typedef unsigned char MenuSelectionType;
-#define MENU_NOSELECTION   0
-#define MENU_LEAVE         1
-#define MENU_SUBSELECT     2
+enum{
+	MENU_NOSELECTION,
+	MENU_LEAVE,
+	MENU_SUBSELECT
+};
 
 static char ShowSubmenu(Menu *menu, Menu *parent,
                         RunMenuCommandType runner,

@@ -18,10 +18,12 @@
 
 /** What part of the window to match. */
 typedef unsigned int MatchType;
-#define MATCH_NAME      0  /**< Match the window name. */
-#define MATCH_CLASS     1  /**< Match the window class. */
-#define MATCH_TYPE      2  /**< Match the window type. */
-#define MATCH_MACHINE   3  /**< Match the window machine. */
+enum {
+	MATCH_NAME,       /**< Match the window name. */
+	MATCH_CLASS,      /**< Match the window class. */
+	MATCH_TYPE,       /**< Match the window type. */
+	MATCH_MACHINE     /**< Match the window machine. */
+};
 
 /** List of match patterns for a group. */
 typedef struct PatternListType {
