@@ -3,7 +3,7 @@
 ############################################################################
 
 AC_INIT([xwm],[1.0.0],[xinligg@gmail.com])
-AC_PREREQ([2.71])
+AC_PREREQ([2.60])
 AC_CONFIG_SRCDIR([src])
 AC_CONFIG_SRCDIR([po])
 AC_CONFIG_HEADERS([config.h])
@@ -489,7 +489,7 @@ fi
 ############################################################################
 AM_ICONV
 AM_GNU_GETTEXT([external])
-AM_GNU_GETTEXT_VERSION([0.20])
+AM_GNU_GETTEXT_VERSION([0.19])
 LDFLAGS="$LDFLAGS $LIBINTL $LIBICONV"
 
 ############################################################################
