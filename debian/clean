@@ -1,0 +1,15 @@
+po/*.gmo
+COPYING
+INSTALL
+aclocal.m4
+compile
+config.rpath
+m4/
+missing
+po/POTFILES
+stamp-h1
+config.h
+data/xwm.1
+po/remove-potcdate.sed
+po/ChangeLog
+config.log
