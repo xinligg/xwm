@@ -11,12 +11,8 @@ export AUTOMAKE = true
 %:
 	dh $@
 
-override_dh_auto_install:
-	dh_auto_install
-
 override_dh_autoreconf:
 	sh autogen.sh
-	dh_autoreconf
 
 override_dh_auto_configure:
 	dh_auto_configure -- --sysconfdir=/etc
