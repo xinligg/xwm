@@ -1,5 +1,6 @@
 #!/bin/sh
+autopoint -f
 aclocal
 automake -ac
-autoreconf -fi
+autoconf -f
 touch config.rpath

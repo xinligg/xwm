@@ -3,6 +3,7 @@ Section: x11
 Priority: optional
 Maintainer: xinli <xinligg@gmail.com>
 Build-Depends: debhelper-compat (= 13),
+               autopoint,
                libcairo2-dev,
                libfribidi-dev,
                libjpeg-dev | libjpeg9-dev,
