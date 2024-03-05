@@ -43,7 +43,6 @@ typedef enum {
    TOK_HEIGHT,
    TOK_ICONPATH,
    TOK_INCLUDE,
-   TOK_XWM,
    TOK_KEY,
    TOK_KILL,
    TOK_LAYER,
@@ -88,8 +87,8 @@ typedef enum {
    TOK_TRAYSTYLE,
    TOK_TYPE,
    TOK_WIDTH,
-   TOK_WINDOWSTYLE
-
+   TOK_WINDOWSTYLE,
+   TOK_XWM
 } TokenType;
 
 /** Structure to represent an XML attribute. */
