@@ -6,7 +6,7 @@
    <!-- Additional RootMenu attributes: onroot, labeled, label -->
    <RootMenu height="16" onroot="3">
         <Program label=" 虚拟终端">x-terminal-emulator</Program>
-        <Program label=" 文件管理器">thunar</Program>
+        <Program label=" 文件管理器">xdg-open $HOME</Program>
         <Program label=" 文本编辑器">mousepad</Program>
         <Program label=" 网络浏览器">firefox</Program>
         <Program label=" 虚拟机软件">virt-manager</Program>
