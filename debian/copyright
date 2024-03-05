@@ -1,6 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Source: https://gitee.com/xinligg/xwm
 Upstream-Name: xwm
+Upstream-Contact: xinli <xinligg@gmail.com>
 
 Files: *
 Copyright: 2024 xinli <xinligg@gmail.com>
