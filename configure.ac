@@ -545,7 +545,7 @@ MANDIR=`eval echo \""$MANDIR"\"`
 DATADIR=`eval echo \""$datadir"\"`
 DATADIR=`eval echo \""$DATADIR"\"`
 
-AC_DEFINE_UNQUOTED(SYSTEM_CONFIG, "$SYSCONF/system.xwmrc",
+AC_DEFINE_UNQUOTED(SYSTEM_CONFIG, "$SYSCONF/xdg/xwm/rc.xml",
    [default system configuration path])
 
 AC_SUBST(CFLAGS)

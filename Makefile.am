@@ -40,7 +40,9 @@ uninstall:
 	$(MAKE) -C src uninstall
 	$(MAKE) -C po uninstall
 	$(MAKE) -C contrib uninstall
-	rm -f $(SYSCONF)/system.xwmrc
+	rm -rf $(SYSCONF)/xdg/xwm
+	rm -f $(DATADIR)/xsessions/xwm.desktop
+	rm -f $(MANDIR)/man1/xwm.1
 
 tarball:
 	rm -f ../xwm-$(VERSION).tar.xz ;
