@@ -43,6 +43,8 @@
  * Note that this mapping must be sorted.
  */
 static const StringMappingType ACTION_MAP[] = {
+   { "at#",                   ACTION_AT            },
+   { "center",                ACTION_CENTER        },
    { "close",                 ACTION_CLOSE         },
    { "ddesktop",              ACTION_DDESKTOP      },
    { "desktop#",              ACTION_DESKTOP       },
@@ -125,6 +127,8 @@ static const StringMappingType OPTION_MAP[] = {
    { "nofullscreen",       OPTION_NOFULLSCREEN  },
    { "nolist",             OPTION_NOLIST        },
    { "nomax",              OPTION_NOMAX         },
+   { "nomaxborder",        OPTION_NOMAXBORDER   },
+   { "nomaxtitle",         OPTION_NOMAXTITLE    },
    { "nomin",              OPTION_NOMIN         },
    { "nomove",             OPTION_NOMOVE        },
    { "nopager",            OPTION_NOPAGER       },
@@ -133,6 +137,7 @@ static const StringMappingType OPTION_MAP[] = {
    { "notitle",            OPTION_NOTITLE       },
    { "noturgent",          OPTION_NOTURGENT     },
    { "pignore",            OPTION_PIGNORE       },
+   { "shaded",             OPTION_SHADED        },
    { "sticky",             OPTION_STICKY        },
    { "tiled",              OPTION_TILED         },
    { "title",              OPTION_TITLE         },
@@ -151,10 +156,14 @@ static const char *X_ATTRIBUTE = "x";
 static const char *Y_ATTRIBUTE = "y";
 static const char *WIDTH_ATTRIBUTE = "width";
 static const char *HEIGHT_ATTRIBUTE = "height";
+static const char *SCREEN_ATTRIBUTE = "screen";
 static const char *DYNAMIC_ATTRIBUTE = "dynamic";
 static const char *SPACING_ATTRIBUTE = "spacing";
 static const char *TIMEOUT_ATTRIBUTE = "timeout";
 static const char *POPUP_ATTRIBUTE = "popup";
+static const char *CLIENTNAME_ATTRIBUTE = "showclient";
+static const char *CN_DELIMITERS_ATTRIBUTE = "delimiters";
+static const char *KILL_MENU_ATTRIBUTE = "showkill";
 
 static const char *FALSE_VALUE = "false";
 static const char *TRUE_VALUE = "true";
@@ -244,7 +253,7 @@ static int ParseAttribute(const StringMappingType *mapping, int count,
                           int def);
 static int ParseSigned(const TokenNode *tp, const char *str);
 static unsigned ParseUnsigned(const TokenNode *tp, const char *str);
-static unsigned ParseTimeout(const TokenNode *tp);
+static unsigned ParseTimeout(const TokenNode *tp, unsigned timeout_ms);
 static unsigned int ParseOpacity(const TokenNode *tp, const char *str);
 static WinLayerType ParseLayer(const TokenNode *tp, const char *str);
 static StatusWindowType ParseStatusWindowType(const TokenNode *tp);
@@ -557,7 +566,7 @@ void ParseRootMenu(const TokenNode *start)
 
    value = FindAttribute(start->attributes, DYNAMIC_ATTRIBUTE);
    menu->dynamic = CopyString(value);
-   menu->timeout_ms = ParseTimeout(start);
+   menu->timeout_ms = ParseTimeout(start, MENU_TIMEOUT_MS);
 
    SetRootMenu(onroot, menu);
 }
@@ -602,7 +611,7 @@ MenuItem *ParseMenuItem(const TokenNode *start, Menu *menu, MenuItem *last)
 
          last->action.type = MA_DYNAMIC;
          last->action.str = CopyString(start->value);
-         last->action.timeout_ms = ParseTimeout(start);
+         last->action.timeout_ms = ParseTimeout(start, MENU_TIMEOUT_MS);
 
          value = FindAttribute(start->attributes, HEIGHT_ATTRIBUTE);
          if(value) {
@@ -843,7 +852,7 @@ MenuItem *ParseMenuInclude(const TokenNode *tp, Menu *menu,
                            MenuItem *last)
 {
    TokenNode *start;
-   const unsigned timeout_ms = ParseTimeout(tp);
+   const unsigned timeout_ms = ParseTimeout(tp, INCLUDE_TIMEOUT_MS);
 
    start = ParseMenuIncludeHelper(tp, timeout_ms, tp->value);
    if(JLIKELY(start)) {
@@ -993,6 +1002,18 @@ void ParseWindowStyle(const TokenNode *tp)
 {
    const TokenNode *np;
 
+   const char *temp;
+   temp = FindAttribute(tp->attributes, CLIENTNAME_ATTRIBUTE);
+   if(temp){
+        settings.showClientName = !strcmp(temp,TRUE_VALUE);
+   }
+
+   temp = FindAttribute(tp->attributes, CN_DELIMITERS_ATTRIBUTE);
+   if(temp && strlen(temp)>=2) {
+      memcpy(settings.clientNameDelimiters, temp,
+          sizeof(settings.clientNameDelimiters));
+   }
+
    ParseDecorations(tp, &settings.windowDecorations);
    for(np = tp->subnodeHead; np; np = np->next) {
       switch(np->type) {
@@ -1073,7 +1094,7 @@ void ParseInclude(const TokenNode *tp, int depth)
       return;
    }
 
-   timeout_ms = ParseTimeout(tp);
+   timeout_ms = ParseTimeout(tp, INCLUDE_TIMEOUT_MS);
    if(!strncmp(tp->value, "exec:", 5)) {
       TokenNode *tokens = TokenizePipe(&tp->value[5], timeout_ms);
       if(JLIKELY(tokens)) {
@@ -1092,13 +1113,22 @@ void ParseInclude(const TokenNode *tp, int depth)
 
 /** Parse desktop configuration. */
 void ParseDesktops(const TokenNode *tp) {
-
+   
+   static const StringMappingType mapping[] = {
+      { "off",       DBACKANDFORTH_OFF },
+      { "on",        DBACKANDFORTH_ON  }
+   };
    TokenNode *np;
    const char *width;
    const char *height;
    int desktop;
+   DesktopBackAndForthType backandforth;
 
    Assert(tp);
+
+   backandforth = ParseAttribute(mapping, ARRAY_LENGTH(mapping), tp,
+                                 "backandforth", DBACKANDFORTH_OFF);
+   settings.desktopBackAndForth = backandforth;
 
    width = FindAttribute(tp->attributes, WIDTH_ATTRIBUTE);
    if(width != NULL) {
@@ -1189,6 +1219,12 @@ void ParseTrayStyle(const TokenNode *tp, FontType font, ColorType fg)
       if(temp) {
          settings.listAllTasks = !strcmp(temp, "all");
       }
+
+      temp = FindAttribute(tp->attributes, KILL_MENU_ATTRIBUTE);
+      if(temp) {
+         settings.showKillMenuItem = !strcmp(temp, TRUE_VALUE);
+      }
+
    } else if(tp->type == TOK_TRAYSTYLE) {
       ParseDecorations(tp, &settings.trayDecorations);
    }
@@ -1304,6 +1340,11 @@ void ParseTray(const TokenNode *tp)
    attr = FindAttribute(tp->attributes, HEIGHT_ATTRIBUTE);
    if(attr) {
       SetTrayHeight(tray, attr);
+   }
+
+   attr = FindAttribute(tp->attributes, SCREEN_ATTRIBUTE);
+   if(attr) {
+      SetTrayScreen(tray, attr);
    }
 
    attr = FindAttribute(tp->attributes, "valign");
@@ -1819,6 +1860,9 @@ void ParseGroup(const TokenNode *tp)
       case TOK_NAME:
          AddGroupName(group, np->value);
          break;
+      case TOK_TITLE:
+         AddGroupTitle(group, np->value);
+         break;
       case TOK_TYPE:
          AddGroupType(group, np->value);
          break;
@@ -2080,13 +2124,12 @@ unsigned ParseUnsigned(const TokenNode *tp, const char *str)
 }
 
 /** Parse a timeout attribute. */
-unsigned ParseTimeout(const TokenNode *tp)
+unsigned ParseTimeout(const TokenNode *tp, unsigned timeout_ms)
 {
-   unsigned timeout_ms = DEFAULT_TIMEOUT_MS;
    char *temp = FindAttribute(tp->attributes, TIMEOUT_ATTRIBUTE);
    if(temp) {
-      timeout_ms = ParseUnsigned(tp, temp);
-      timeout_ms = timeout_ms == 0 ? DEFAULT_TIMEOUT_MS : timeout_ms;
+      const unsigned ms = ParseUnsigned(tp, temp);
+      timeout_ms = ms == 0 ? timeout_ms : ms;
    }
    return timeout_ms;
 }

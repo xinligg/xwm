@@ -22,7 +22,8 @@ enum {
 	MATCH_NAME,       /**< Match the window name. */
 	MATCH_CLASS,      /**< Match the window class. */
 	MATCH_TYPE,       /**< Match the window type. */
-	MATCH_MACHINE     /**< Match the window machine. */
+	MATCH_MACHINE,    /**< Match the window client machine name. */
+	MATCH_TITLE       /**< Match the window title. */
 };
 
 /** List of match patterns for a group. */
@@ -131,6 +132,17 @@ void AddGroupName(GroupType *gp, const char *pattern)
    }
 }
 
+/** Add a window title to a group. */
+void AddGroupTitle(GroupType *gp, const char *pattern)
+{
+   Assert(gp);
+   if(JLIKELY(pattern)) {
+      AddPattern(&gp->patterns, pattern, MATCH_TITLE);
+   } else {
+      Warning(_("invalid group name"));
+   }
+}
+
 /** Add a window type to a group. */
 void AddGroupType(GroupType *gp, const char *pattern)
 {
@@ -142,7 +154,7 @@ void AddGroupType(GroupType *gp, const char *pattern)
    }
 }
 
-/** Add a window machine to a group. */
+/** Add a window client machine to a group. */
 void AddGroupMachine(GroupType *gp, const char *pattern)
 {
    Assert(gp);
@@ -225,12 +237,14 @@ void ApplyGroups(ClientNode *np)
    GroupType *gp;
    char hasClass;
    char hasName;
+   char hasTitle;
    char hasType;
-   char hasMachine;
+   char hasClient;
    char matchesClass;
    char matchesName;
+   char matchesTitle;
    char matchesType;
-   char matchesMachine;
+   char matchesClient;
 
    static const StringMappingType windowTypeMapping[] = {
       { "desktop",      WINDOW_TYPE_DESKTOP      },
@@ -249,11 +263,13 @@ void ApplyGroups(ClientNode *np)
       hasClass = 0;
       hasName = 0;
       hasType = 0;
-      hasMachine = 0;
+      hasTitle = 0;
+      hasClient = 0;
       matchesClass = 0;
       matchesName = 0;
+      matchesTitle = 0;
       matchesType = 0;
-      matchesMachine = 0;
+      matchesClient = 0;
       for(lp = gp->patterns; lp; lp = lp->next) {
          if(lp->match == MATCH_CLASS) {
             if(Match(lp->pattern, np->className)) {
@@ -265,6 +281,11 @@ void ApplyGroups(ClientNode *np)
                matchesName = 1;
             }
             hasName = 1;
+         } else if(lp->match == MATCH_TITLE) {
+            if(Match(lp->pattern, np->name)) {
+               matchesTitle = 1;
+            }
+            hasTitle = 1;
          } else if(lp->match == MATCH_TYPE) {
              if(FindValue(windowTypeMapping, WINDOW_TYPE_COUNT, lp->pattern)
              == np->state.windowType) {
@@ -272,16 +293,19 @@ void ApplyGroups(ClientNode *np)
              }
              hasType = 1;
          } else if(lp->match == MATCH_MACHINE) {
-            if(Match(lp->pattern, np->machineName)) {
-               matchesMachine = 1;
+            if(Match(lp->pattern, np->clientName)) {
+               matchesClient = 1;
             }
-             hasMachine = 1;
+             hasClient = 1;
          } else {
             Debug("invalid match in ApplyGroups: %d", lp->match);
          }
       }
-      if(hasName == matchesName && hasClass == matchesClass
-      && hasType == matchesType && hasMachine == matchesMachine) {
+      if(hasName == matchesName
+      && hasClass == matchesClass
+      && hasTitle == matchesTitle
+      && hasType == matchesType
+      && hasClient == matchesClient) {
          ApplyGroup(gp, np);
       }
    }
@@ -450,6 +474,12 @@ void ApplyGroup(const GroupType *gp, ClientNode *np)
          break;
       case OPTION_HEIGHT:
          np->height = Max(1, lp->value.u);
+         break;
+      case OPTION_NOMAXBORDER:
+         np->state.border |= BORDER_NOMAX;
+         break;
+      case OPTION_NOMAXTITLE:
+         np->state.border |= TITLE_NOMAX;
          break;
       default:
          Debug("invalid option: %d", lp->option);
