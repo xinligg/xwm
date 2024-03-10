@@ -5,7 +5,7 @@ Maintainer: xinli <xinligg@gmail.com>
 Build-Depends: debhelper-compat (= 13),
                autopoint,
                libcairo2-dev,
-               libfribidi-dev,
+               libpango1.0-dev,
                libjpeg-dev | libjpeg9-dev,
                libpng-dev,
                librsvg2-dev,
