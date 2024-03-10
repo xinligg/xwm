@@ -5,6 +5,8 @@
 #
 msgid ""
 msgstr ""
+"Report-Msgid-Bugs-To: xinligg@gmail.com\n"
+"POT-Creation-Date: 2024-03-10 20:48+0800\n"
 "Last-Translator: aleksandr <aleksandr.samusenko@gmail.com>\n"
 "Language-Team: Russian <aleksandr.samusenko@gmail.com>\n"
 "Language: ru\n"
@@ -12,12 +14,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/action.c:44
+#: src/action.c:45
 #, fuzzy, c-format
 msgid "invalid action: \"%s\""
 msgstr "недопустимое значение действия кнопки запуска: \"%s\""
 
-#: src/action.c:211
+#: src/action.c:212
 #, fuzzy, c-format
 msgid "action: root menu \"%s\" not defined"
 msgstr "кнопка запуска: главное меню %d не задано"
@@ -36,6 +38,34 @@ msgstr "неизвестный тип фона: \"%s\""
 msgid "background image not found: \"%s\""
 msgstr "фоновое изображение не найдено: \"%s\""
 
+#: src/binding.c:322
+msgid "Specified KeySym is not defined for any KeyCode"
+msgstr "Указанный KeySym не определен ни для одного значения KeyCode"
+
+#: src/binding.c:330
+#, c-format
+msgid "modifier not found for keysym 0x%0x"
+msgstr "модификатор не найден для KeySym 0x%0x"
+
+#: src/binding.c:358
+#, c-format
+msgid "invalid modifier: \"%c\""
+msgstr "недопустимое значение для модификатора: \"%c\""
+
+#: src/binding.c:372
+#, c-format
+msgid "invalid key symbol: \"%s\""
+msgstr "недопустимое значение символа клавиши: \"%s\""
+
+#: src/binding.c:481
+msgid "neither key nor keycode specified for Key"
+msgstr "ни символ, ни код клавиши не заданы в тэге Key"
+
+#: src/binding.c:519
+#, fuzzy, c-format
+msgid "key binding: root menu \"%s\" not defined"
+msgstr "назначение клавиши: главное меню %d не задано"
+
 #: src/client.c:905
 msgid "Kill this window?"
 msgstr "Ликвидировать окно?"
@@ -44,10 +74,24 @@ msgstr "Ликвидировать окно?"
 msgid "This may cause data to be lost!"
 msgstr "Это может привести к потере данных!"
 
-#: src/command.c:138 src/main.c:221
+#: src/command.c:141 src/command.c:172 src/main.c:208
 #, c-format
 msgid "exec failed: (%s) %s"
 msgstr "не удалось выполнить: (%s) %s"
+
+#: src/command.c:155
+#, fuzzy
+msgid "could not create pipe"
+msgstr "не удалось загрузить шрифт: %s"
+
+#: src/command.c:161
+msgid "could not set O_NONBLOCK"
+msgstr ""
+
+#: src/command.c:210
+#, c-format
+msgid "timeout: %s did not complete in %u milliseconds"
+msgstr ""
 
 #: src/confirm.c:69
 msgid "OK"
@@ -87,75 +131,62 @@ msgstr ""
 msgid "display is already managed"
 msgstr ""
 
-#: src/font.c:109 src/font.c:126
+#: src/font.c:138 src/font.c:174
 #, c-format
 msgid "could not load font: %s"
 msgstr "не удалось загрузить шрифт: %s"
 
-#: src/font.c:116 src/font.c:133
+#: src/font.c:182
 #, c-format
 msgid "could not load the default font: %s"
 msgstr "не удалось загрузить шрифт по-умолчанию: %s"
 
-#: src/font.c:315
+#: src/font.c:355
 msgid "empty Font tag"
 msgstr "пустой тэг Font"
 
-#: src/group.c:115
+#: src/group.c:119
 msgid "invalid group class"
 msgstr "недопустимое значение класса группы"
 
-#: src/group.c:126
+#: src/group.c:130
 msgid "invalid group name"
 msgstr "недопустимое значение названия группы"
 
-#: src/group.c:287
+#: src/group.c:141
+#, fuzzy
+msgid "invalid group type"
+msgstr "недопустимое значение названия группы"
+
+#: src/group.c:152
+#, fuzzy
+msgid "invalid group machine"
+msgstr "недопустимое значение названия группы"
+
+#: src/group.c:345
 #, c-format
 msgid "invalid group desktop: %d"
 msgstr "недопустимое значение рабочего стола группы: %d"
 
-#: src/image.c:220
+#: src/image.c:147
+#, c-format
+msgid "unrecognized extension for \"%s\", expected \"%s\""
+msgstr ""
+
+#: src/image.c:234
 #, c-format
 msgid "could not create read struct for PNG image: %s"
 msgstr "не удалось прочитать структуру изображения PNG: %s"
 
-#: src/image.c:233
+#: src/image.c:247
 #, c-format
 msgid "error reading PNG image: %s"
 msgstr "ошибка чтения изображения PNG: %s"
 
-#: src/image.c:241
+#: src/image.c:255
 #, c-format
 msgid "could not create info struct for PNG image: %s"
 msgstr "ошибка создания структуры информации об изображении PNG: %s"
-
-#: src/key.c:318
-msgid "Specified KeySym is not defined for any KeyCode"
-msgstr "Указанный KeySym не определен ни для одного значения KeyCode"
-
-#: src/key.c:326
-#, c-format
-msgid "modifier not found for keysym 0x%0x"
-msgstr "модификатор не найден для KeySym 0x%0x"
-
-#: src/key.c:356
-#, c-format
-msgid "invalid modifier: \"%c\""
-msgstr "недопустимое значение для модификатора: \"%c\""
-
-#: src/key.c:371
-#, c-format
-msgid "invalid key symbol: \"%s\""
-msgstr "недопустимое значение символа клавиши: \"%s\""
-
-#: src/key.c:452
-msgid "neither key nor keycode specified for Key"
-msgstr "ни символ, ни код клавиши не заданы в тэге Key"
-
-#: src/key.c:467
-#, fuzzy, c-format
-msgid "key binding: root menu \"%s\" not defined"
-msgstr "назначение клавиши: главное меню %d не задано"
 
 #: src/lex.c:201
 #, c-format
@@ -177,153 +208,168 @@ msgstr "%s[%u]: закрывающий тэг \"%s\" без открывающе
 msgid "%s[%u]: invalid close tag"
 msgstr "%s[%u]: неправильный закрывающий тэг"
 
-#: src/lex.c:234
+#: src/lex.c:264
 #, c-format
 msgid "%s[%u]: invalid open tag"
 msgstr "%s[%u]: неправильный открывающий тэг"
 
-#: src/lex.c:250
+#: src/lex.c:280
 #, c-format
 msgid "%s[%u]: invalid tag"
 msgstr "%s[%u]: неправильный тэг"
 
-#: src/lex.c:308
+#: src/lex.c:338
 #, c-format
 msgid "%s[%u]: unexpected text: \"%s\""
 msgstr "%s[%u]: непонятный текст: \"%s\""
 
-#: src/lex.c:367
+#: src/lex.c:397
 #, c-format
 msgid "%s[%d]: invalid entity: \"%.8s\""
 msgstr "%s[%d]: ошибочное вхождение: \"%.8s\""
 
-#: src/lex.c:473 src/parse.c:1893
+#: src/lex.c:503
 msgid "out of memory"
 msgstr "недостаточно памяти"
 
-#: src/parse.c:228
+#: src/parse.c:268
+#, fuzzy, c-format
+msgid "could not open %s"
+msgstr "не удалось загрузить шрифт: %s"
+
+#: src/parse.c:278
 #, fuzzy, c-format
 msgid "could not open %s or %s"
 msgstr "не удалось загрузить шрифт: %s"
 
-#: src/parse.c:246
+#: src/parse.c:297
 #, c-format
 msgid "include depth (%d) exceeded"
 msgstr ""
 
-#: src/parse.c:384
+#: src/parse.c:441
 #, fuzzy, c-format
 msgid "invalid start tag: %s"
 msgstr "недопустимое значение положительного числа: %s"
 
-#: src/parse.c:774
+#: src/parse.c:833
 #, fuzzy, c-format
 msgid "invalid include: %s"
 msgstr "недопустимое значение расположения окна: %s"
 
-#: src/parse.c:824
+#: src/parse.c:919
 #, fuzzy
 msgid "no action specified for Key"
 msgstr "ни символ, ни код клавиши не заданы в тэге Key"
 
-#: src/parse.c:847
+#: src/parse.c:926
 #, fuzzy, c-format
 msgid "invalid Key action: \"%s\""
 msgstr "недопустимое значение действия кнопки запуска: \"%s\""
 
-#: src/parse.c:871
+#: src/parse.c:952
+#, fuzzy
+msgid "no action specified for Mouse"
+msgstr "ни символ, ни код клавиши не заданы в тэге Key"
+
+#: src/parse.c:957
+#, fuzzy, c-format
+msgid "invalid Mouse action: \"%s\""
+msgstr "недопустимое значение действия кнопки запуска: \"%s\""
+
+#: src/parse.c:963
+#, fuzzy, c-format
+msgid "invalid Mouse context: \"%s\""
+msgstr "недопустимое значение действия кнопки запуска: \"%s\""
+
+#: src/parse.c:984
 #, fuzzy, c-format
 msgid "invalid text alignment: \"%s\""
 msgstr "недопустимое значение вертикального выравнивания панели: \"%s\""
 
-#: src/parse.c:957
+#: src/parse.c:1072
 msgid "no include file specified"
 msgstr ""
 
-#: src/parse.c:967
+#: src/parse.c:1083
 #, fuzzy, c-format
 msgid "could not process include: %s"
 msgstr "не удалось загрузить шрифт: %s"
 
-#: src/parse.c:971
+#: src/parse.c:1087
 #, fuzzy, c-format
 msgid "could not open included file: %s"
 msgstr "не удалось загрузить шрифт: %s"
 
-#: src/parse.c:1611
+#: src/parse.c:1734
 #, fuzzy, c-format
 msgid "invalid value for 'enabled': \"%s\""
 msgstr "недопустимое значение действия кнопки запуска: \"%s\""
 
-#: src/parse.c:1752
+#: src/parse.c:1881
 #, fuzzy, c-format
 msgid "invalid Group Option: %s"
 msgstr "недопустимое значение рабочего стола группы: %d"
 
-#: src/parse.c:1767
+#: src/parse.c:1896
 #, fuzzy, c-format
 msgid "invalid decorations: %s"
 msgstr "недопустимое значение действия кнопки запуска: \"%s\""
 
-#: src/parse.c:1829
+#: src/parse.c:1958
 #, c-format
 msgid "%s is empty"
 msgstr ""
 
-#: src/parse.c:1836
+#: src/parse.c:1965
 #, fuzzy, c-format
 msgid "invalid %s: \"%s\""
 msgstr "недопустимое значение действия кнопки запуска: \"%s\""
 
-#: src/parse.c:1854
+#: src/parse.c:1983
 #, fuzzy, c-format
 msgid "invalid value for %s: \"%s\""
 msgstr "недопустимое значение тэга в %s: %s"
 
-#: src/parse.c:1880
-#, fuzzy, c-format
-msgid "could not read file: %s"
-msgstr "не удалось загрузить шрифт: %s"
-
-#: src/parse.c:1967 src/parse.c:1984
+#: src/parse.c:2053 src/parse.c:2070 src/parse.c:2099
 #, fuzzy
 msgid "no value specified"
 msgstr "не задано значение для цвета фона"
 
-#: src/parse.c:1972
+#: src/parse.c:2058 src/parse.c:2075
 #, c-format
 msgid "invalid setting: %s"
 msgstr "недопустимое значение положительного числа: %s"
 
-#: src/parse.c:1989
+#: src/parse.c:2104
 #, c-format
 msgid "invalid opacity: %s"
 msgstr "недопустимое значение прозрачности: %s"
 
-#: src/parse.c:2010
+#: src/parse.c:2125
 #, c-format
 msgid "invalid layer: %s"
 msgstr "недопустимое значение расположения окна: %s"
 
-#: src/parse.c:2031
+#: src/parse.c:2146
 #, c-format
 msgid "invalid tag in %s: %s"
 msgstr "недопустимое значение тэга в %s: %s"
 
-#: src/parse.c:2052
+#: src/parse.c:2167
 msgid "configuration error"
 msgstr "ошибка конфигурации"
 
-#: src/root.c:131
+#: src/rootmenu.c:129
 #, c-format
 msgid "invalid root menu specified: \"%c\""
 msgstr "неправильно задано главное меню: \"%c\""
 
-#: src/root.c:223
+#: src/rootmenu.c:223
 msgid "Exit XWM"
 msgstr "Выход из XWM"
 
-#: src/root.c:224
+#: src/rootmenu.c:224
 msgid "Are you sure?"
 msgstr "Вы уверены?"
 
@@ -331,49 +377,34 @@ msgstr "Вы уверены?"
 msgid "cannot swallow a client with no name"
 msgstr "нельзя использовать микро-окно панели (swallow) без имени"
 
-#: src/taskbar.c:444 src/winmenu.c:48
+#: src/taskbar.c:483 src/winmenu.c:48
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/taskbar.c:451 src/winmenu.c:66
+#: src/taskbar.c:490 src/winmenu.c:66
 msgid "Minimize"
 msgstr "Свернуть"
 
-#: src/taskbar.c:458 src/winmenu.c:95 src/winmenu.c:97 src/winmenu.c:99
+#: src/taskbar.c:497 src/winmenu.c:95 src/winmenu.c:97 src/winmenu.c:99
 #: src/winmenu.c:106
 msgid "Restore"
 msgstr "Восстановить"
 
-#: src/taskbar.c:465 src/winmenu.c:179
+#: src/taskbar.c:504 src/winmenu.c:179
 msgid "Send To"
 msgstr "Переместить на рабочий стол"
 
-#: src/taskbar.c:961
+#: src/taskbar.c:1000
 #, c-format
 msgid "invalid maxwidth for TaskList: %s"
 msgstr ""
 "недопустимое значение макс. ширины кнопки в панели задач (TaskList): %s"
 
-#: src/taskbar.c:975
+#: src/taskbar.c:1014
 #, fuzzy, c-format
 msgid "invalid height for TaskList: %s"
 msgstr ""
 "недопустимое значение макс. ширины кнопки в панели задач (TaskList): %s"
-
-#: src/tray.c:1064
-#, c-format
-msgid "invalid tray layout: \"%s\""
-msgstr "недопустимое значение расположения панели: \"%s\""
-
-#: src/tray.c:1102
-#, c-format
-msgid "invalid tray horizontal alignment: \"%s\""
-msgstr "недопустимое значение горизонтального выравнивания панели: \"%s\""
-
-#: src/tray.c:1125
-#, c-format
-msgid "invalid tray vertical alignment: \"%s\""
-msgstr "недопустимое значение вертикального выравнивания панели: \"%s\""
 
 #: src/traybutton.c:89
 #, c-format
@@ -383,6 +414,21 @@ msgstr "не удалось загрузить иконку для кнопки 
 #: src/traybutton.c:130
 msgid "no icon or label for TrayButton"
 msgstr "не заданы ни иконка, ни текст кнопки запуска"
+
+#: src/tray.c:1107
+#, c-format
+msgid "invalid tray layout: \"%s\""
+msgstr "недопустимое значение расположения панели: \"%s\""
+
+#: src/tray.c:1145
+#, c-format
+msgid "invalid tray horizontal alignment: \"%s\""
+msgstr "недопустимое значение горизонтального выравнивания панели: \"%s\""
+
+#: src/tray.c:1168
+#, c-format
+msgid "invalid tray vertical alignment: \"%s\""
+msgstr "недопустимое значение вертикального выравнивания панели: \"%s\""
 
 #: src/winmenu.c:49
 msgid "Kill"
