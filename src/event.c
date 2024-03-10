@@ -31,6 +31,7 @@
 #include "popup.h"
 #include "pager.h"
 #include "grab.h"
+#include "screen.h"
 
 #define MIN_TIME_DELTA 50
 
@@ -479,12 +480,18 @@ void ProcessBinding(MouseContextType context, ClientNode *np,
 {
    const ActionType key = GetKey(context, state, code);
    const char keyAction = context == MC_NONE;
+   unsigned int desktop;
    switch(key.action) {
    case ACTION_EXEC:
       RunKeyCommand(context, state, code);
       break;
    case ACTION_DESKTOP:
-      ChangeDesktop(key.extra);
+      desktop = key.extra;
+      if(currentDesktop == desktop &&
+         settings.desktopBackAndForth) {
+           desktop = previousDesktop;
+      }
+      ChangeDesktop(desktop);
       break;
    case ACTION_RDESKTOP:
       RightDesktop();
@@ -683,6 +690,24 @@ void ProcessBinding(MouseContextType context, ClientNode *np,
          SetClientDesktop(np, desktop);
          ChangeDesktop(desktop);
       }
+      break;
+   case ACTION_CENTER:
+      if(np) {
+         const ScreenType *sp = GetCurrentScreen(np->x, np->y);
+         if(np->state.maxFlags) {
+            MaximizeClient(np, MAX_NONE);
+         }
+
+         np->x = sp->x + (sp->width - np->width) / 2;
+         np->y = sp->y + (sp->height - np->height) / 2;
+         ResetBorder(np);
+         SendConfigureEvent(np);
+         RequirePagerUpdate();
+      }
+      break;
+    case ACTION_AT:
+      StartWindowWalk();
+      FocusAt(key.extra);
       break;
    default:
       break;

@@ -353,6 +353,11 @@ FoundActiveAndTop:
             }
          }
          break;
+      case Button2:
+         for(cp = entry->clients; cp; cp = cp->next) {
+      	    DeleteClient(cp->client);
+         }
+         break;
       case Button3:
          ShowClientList(bar, entry);
          break;
@@ -812,7 +817,7 @@ void Render(const TaskBarType *bp)
       }
       button.x = x;
       button.y = y;
-      if(!tp->clients->client->icon) {
+      if(!tp->clients->client || !tp->clients->client->icon) {
          button.icon = GetDefaultIcon();
       } else {
          button.icon = tp->clients->client->icon;
@@ -861,7 +866,6 @@ void FocusNext(void)
          if(cp->client->state.status & (STAT_CANFOCUS | STAT_TAKEFOCUS)) {
             if(ShouldFocus(cp->client, 1)) {
                if(cp->client->state.status & STAT_ACTIVE) {
-                  cp = cp->next;
                   goto ClientFound;
                }
             }
@@ -930,6 +934,23 @@ ClientFound:
    /* Focus the group if one exists. */
    if(tp) {
       FocusGroup(tp);
+   }
+}
+
+/** Focus the client in the task bar. */
+void FocusAt(char n)
+{
+   TaskEntry *tp;
+   char window = 0;
+      
+   for(tp = taskEntries; tp; tp = tp->next) {
+       if(ShouldFocusEntry(tp)) {
+          if(window == n) {
+             FocusGroup(tp);
+             break;
+          }
+          ++window;
+       }
    }
 }
 
