@@ -2,7 +2,7 @@ xwm (1.0.0-3) unstable; urgency=medium
 
   * Use pango for layout.
 
- -- xinli <xinligg@gmail.com>  Sun, 10 Mat 2024 23:57:41 +0800
+ -- xinli <xinligg@gmail.com>  Sun, 10 Mar 2024 23:57:41 +0800
 
 xwm (1.0.0-2) unstable; urgency=medium
 
