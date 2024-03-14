@@ -15,34 +15,20 @@ install: all
 	$(MAKE) -C src install
 	$(MAKE) -C po install
 	$(MAKE) -C contrib install
-	install -d -m 0755 $(SYSCONF)/xdg/xwm
-	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
-	install -m 755 data/autostart $(SYSCONF)/xdg/xwm/autostart
-	install -d -m 0755 $(DATADIR)/xsessions
-	install -m 644 data/xwm.desktop $(DATADIR)/xsessions/xwm.desktop
-	install -d -m 0755 $(MANDIR)/man1
-	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
+	$(MAKE) -C data install
 
 install-strip: all install-conf
 	$(MAKE) -C src install-strip
 	$(MAKE) -C po install-strip
 	$(MAKE) -C contrib install
-	install -d -m 0755 $(SYSCONF)/xdg/xwm
-	install -m 644 data/example.xwmrc $(SYSCONF)/xdg/xwm/rc.xml
-	install -m 755 data/autostart $(SYSCONF)/xdg/xwm/autostart
-	install -d -m 0755 $(DATADIR)/xsessions
-	install -m 644 data/xwm.desktop $(DATADIR)/xsessions/xwm.desktop
-	install -d -m 0755 $(MANDIR)/man1
-	install -m 644 data/xwm.1 $(MANDIR)/man1/xwm.1
+	$(MAKE) -C data install
 	install -d -m 0755 $(ICONDIR)
 
 uninstall:
 	$(MAKE) -C src uninstall
 	$(MAKE) -C po uninstall
 	$(MAKE) -C contrib uninstall
-	rm -rf $(SYSCONF)/xdg/xwm
-	rm -f $(DATADIR)/xsessions/xwm.desktop
-	rm -f $(MANDIR)/man1/xwm.1
+	$(MAKE) -C data uninstall
 
 tarball:
 	rm -f ../xwm-$(VERSION).tar.xz ;
