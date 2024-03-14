@@ -42,6 +42,7 @@ tarball:
 clean:
 	(cd src && $(MAKE) clean)
 	(cd po && $(MAKE) clean)
+	(cd data && $(MAKE) clean)
 	rm -rf doc
 
 distclean: clean

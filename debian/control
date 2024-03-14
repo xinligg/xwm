@@ -2,7 +2,7 @@ Source: xwm
 Section: x11
 Priority: optional
 Maintainer: xinli <xinligg@gmail.com>
-Build-Depends: debhelper-compat (= 13),
+Build-Depends: debhelper-compat (= 12),
                autopoint,
                libcairo2-dev,
                libpango1.0-dev,

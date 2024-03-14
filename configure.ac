@@ -553,6 +553,7 @@ AC_CONFIG_FILES([po/Makefile.in
    Makefile
    src/Makefile
    contrib/Makefile
+   data/Makefile
    data/xwm.1
 ])
 AC_OUTPUT
