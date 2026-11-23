@@ -41,6 +41,7 @@ static const ModifierNode MODIFIERS[] = {
    { '2',   MASK_MOD2      },
    { '3',   MASK_MOD3      },
    { '4',   MASK_MOD4      },
+   { 'M',   MASK_MOD4      },
    { '5',   MASK_MOD5      }
 };
 static const unsigned MODIFIER_COUNT = ARRAY_LENGTH(MODIFIERS);
