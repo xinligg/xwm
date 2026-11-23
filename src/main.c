@@ -27,6 +27,7 @@
 #include "taskbar.h"
 #include "tray.h"
 #include "traybutton.h"
+#include "appsbutton.h"
 #include "popup.h"
 #include "pager.h"
 #include "swallow.h"
@@ -493,7 +494,8 @@ void Initialize(void)
    InitializeTaskBar();
    InitializeTray();
    InitializeTrayButtons();
-}
+   InitializeAppsButtons();
+ }
 
 /** Startup the various XWM components.
  * This is called after the X connection is opened.
@@ -521,6 +523,7 @@ void Startup(void)
    StartupClock();
    StartupTaskBar();
    StartupTrayButtons();
+   StartupAppsButtons();
    StartupDesktops();
    StartupHints();
    StartupDock();
@@ -582,6 +585,7 @@ void Shutdown(void)
    ShutdownDock();
    ShutdownTray();
    ShutdownTrayButtons();
+   ShutdownAppsButtons();
    ShutdownTaskBar();
    ShutdownClock();
    ShutdownBorders();
@@ -636,6 +640,7 @@ void Destroy(void)
    DestroyTaskBar();
    DestroyTray();
    DestroyTrayButtons();
+   DestroyAppsButtons();
 }
 
 /** Send _XWM_RESTART to the root window. */

@@ -22,6 +22,7 @@
 #include "place.h"
 #include "resize.h"
 #include "rootmenu.h"
+#include "appsbutton.h"
 #include "swallow.h"
 #include "taskbar.h"
 #include "timing.h"
@@ -221,6 +222,9 @@ char WaitForEvent(XEvent *event)
       }
       if(!handled) {
          handled = ProcessDialogEvent(event);
+      }
+      if(!handled) {
+         handled = ProcessAppsButtonEvent(event);
       }
       if(!handled) {
          handled = ProcessSwallowEvent(event);

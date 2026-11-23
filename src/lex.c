@@ -20,6 +20,7 @@ static const int BLOCK_SIZE = 16;
  */
 static const StringMappingType TOKEN_MAP[] = {
    { "Active",             TOK_ACTIVE           },
+   { "AppsButton",         TOK_APPSBUTTON       },
    { "Background",         TOK_BACKGROUND       },
    { "Button",             TOK_BUTTON           },
    { "ButtonClose",        TOK_BUTTONCLOSE      },

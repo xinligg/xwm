@@ -548,6 +548,7 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/config.h.in
 ############################################################################
 set(XWM_SOURCES
    src/action.c src/background.c src/binding.c src/border.c src/button.c
+   src/appsbutton.c
    src/client.c src/clientlist.c src/clock.c src/color.c src/command.c
    src/confirm.c src/cursor.c src/debug.c src/default.c src/desktop.c
    src/dock.c src/event.c src/error.c src/font.c src/grab.c src/gradient.c

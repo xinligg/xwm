@@ -26,6 +26,7 @@
 #include "command.h"
 #include "taskbar.h"
 #include "traybutton.h"
+#include "appsbutton.h"
 #include "clock.h"
 #include "dock.h"
 #include "background.h"
@@ -163,7 +164,8 @@ static const char *TIMEOUT_ATTRIBUTE = "timeout";
 static const char *POPUP_ATTRIBUTE = "popup";
 static const char *CLIENTNAME_ATTRIBUTE = "showclient";
 static const char *CN_DELIMITERS_ATTRIBUTE = "delimiters";
-static const char *KILL_MENU_ATTRIBUTE = "showkill";
+ static const char *KILL_MENU_ATTRIBUTE = "showkill";
+ static const char *MENU_ATTRIBUTE = "menu";
 
 static const char *FALSE_VALUE = "false";
 static const char *TRUE_VALUE = "true";
@@ -207,6 +209,7 @@ static void ParsePager(const TokenNode *tp, TrayType *tray);
 static void ParseTaskList(const TokenNode *tp, TrayType *tray);
 static void ParseSwallow(const TokenNode *tp, TrayType *tray);
 static void ParseTrayButton(const TokenNode *tp, TrayType *tray);
+static void ParseAppsButton(const TokenNode *tp, TrayType *tray);
 static void ParseClock(const TokenNode *tp, TrayType *tray);
 static void ParseTrayComponentActions(const TokenNode *tp,
                                       TrayComponentType *cp,
@@ -1375,6 +1378,9 @@ void ParseTray(const TokenNode *tp)
       case TOK_TRAYBUTTON:
          ParseTrayButton(np, tray);
          break;
+      case TOK_APPSBUTTON:
+         ParseAppsButton(np, tray);
+         break;
       case TOK_CLOCK:
          ParseClock(np, tray);
          break;
@@ -1545,6 +1551,52 @@ void ParseTrayButton(const TokenNode *tp, TrayType *tray)
    if(JLIKELY(cp)) {
       AddTrayComponent(tray, cp);
       ParseTrayComponentActions(tp, cp, AddTrayButtonAction);
+   }
+
+}
+
+/** Parse an applications button tray component. */
+void ParseAppsButton(const TokenNode *tp, TrayType *tray)
+{
+
+   TrayComponentType *cp;
+   const char *icon;
+   const char *label;
+   const char *popup;
+   const char *temp;
+   unsigned int width, height;
+   int menuIndex;
+
+   Assert(tp);
+   Assert(tray);
+
+   icon = FindAttribute(tp->attributes, ICON_ATTRIBUTE);
+   label = FindAttribute(tp->attributes, LABEL_ATTRIBUTE);
+   popup = FindAttribute(tp->attributes, POPUP_ATTRIBUTE);
+
+   temp = FindAttribute(tp->attributes, WIDTH_ATTRIBUTE);
+   if(temp) {
+      width = ParseUnsigned(tp, temp);
+   } else {
+      width = 0;
+   }
+
+   temp = FindAttribute(tp->attributes, HEIGHT_ATTRIBUTE);
+   if(temp) {
+      height = ParseUnsigned(tp, temp);
+   } else {
+      height = 0;
+   }
+
+   menuIndex = 0;
+   temp = FindAttribute(tp->attributes, MENU_ATTRIBUTE);
+   if(temp) {
+      menuIndex = ParseUnsigned(tp, temp);
+   }
+
+   cp = CreateAppsButton(icon, label, popup, menuIndex, width, height);
+   if(JLIKELY(cp)) {
+      AddTrayComponent(tray, cp);
    }
 
 }

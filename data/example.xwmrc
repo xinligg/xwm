@@ -20,7 +20,8 @@
    <!-- Additional tray attributes: autohide, width, border, layer, layout -->
    <Tray x="0" y="-1" height="36">
 
-      <!-- Additional TrayButton attribute: label -->
+      <!-- Additional AppsButton attribute: label -->
+      <AppsButton icon="xwm.png" label="Apps" popup="All applications"/>
       <TrayButton icon="xwm.png">root:3</TrayButton>
 
       <!-- Additional Pager attributes; width, height -->
