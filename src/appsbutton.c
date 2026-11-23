@@ -80,6 +80,8 @@ typedef struct AppsOverlay {
 
    int iconSize;
    int cellW, cellH;
+   int padX, padY;
+   int gridMargin;
    int cols, rows;
    int perPage;
    int page, pageCount;
@@ -808,16 +810,34 @@ static void ComputeLayout(void)
 {
    int labelHeight;
    int gridHeight;
+   int ref;
+   double scale;
 
    labelHeight = GetStringHeight(FONT_MENU);
 
-   overlay->iconSize = APPS_ICON_SIZE;
-   overlay->cellW = overlay->iconSize + APPS_CELL_PAD * 2;
-   overlay->cellH = overlay->iconSize + labelHeight + APPS_CELL_PAD * 3;
+   /* Scale icon size, spacing and margins with the screen size. */
+   ref = overlay->width < overlay->height ? overlay->width : overlay->height;
+   scale = (double) ref / 768.0;
+   if(scale < 0.6) {
+      scale = 0.6;
+   } else if(scale > 2.5) {
+      scale = 2.5;
+   }
 
-   overlay->controlH = labelHeight + 24;
+   overlay->iconSize = (int) (APPS_ICON_SIZE * scale + 0.5);
+   if(overlay->iconSize < 32) {
+      overlay->iconSize = 32;
+   }
+   overlay->padX = (int) (APPS_CELL_PAD * scale + 0.5);
+   overlay->padY = (int) (APPS_CELL_PAD * scale + 0.5);
+   overlay->gridMargin = (int) (APPS_GRID_MARGIN * scale + 0.5);
 
-   gridHeight = overlay->height - overlay->controlH - APPS_GRID_MARGIN;
+   overlay->cellW = overlay->iconSize + overlay->padX * 2;
+   overlay->cellH = overlay->iconSize + labelHeight + overlay->padY * 3;
+
+   overlay->controlH = labelHeight + (int) (24 * scale + 0.5);
+
+   gridHeight = overlay->height - overlay->controlH - overlay->gridMargin;
    if(gridHeight < overlay->cellH) {
       gridHeight = overlay->cellH;
    }
@@ -850,7 +870,7 @@ static void ComputeLayout(void)
    if(overlay->gridX < 0) {
       overlay->gridX = 0;
    }
-   overlay->gridY = APPS_GRID_MARGIN / 2
+   overlay->gridY = overlay->gridMargin / 2
                   + (gridHeight - overlay->rows * overlay->cellH) / 2;
    if(overlay->gridY < 0) {
       overlay->gridY = 0;
@@ -927,21 +947,23 @@ static void DrawAppsOverlay(void)
       cx = overlay->gridX + col * overlay->cellW;
       cy = overlay->gridY + row * overlay->cellH;
 
-      if((int) i == overlay->hover) {
-         JXSetForeground(display, rootGC, colors[COLOR_MENU_ACTIVE_BG1]);
-         JXFillRectangle(display, overlay->pixmap, rootGC,
-                         cx, cy, overlay->cellW, overlay->cellH);
-      }
+       if((int) i == overlay->hover) {
+          JXSetForeground(display, rootGC, colors[COLOR_MENU_ACTIVE_BG1]);
+          JXFillRectangle(display, overlay->pixmap, rootGC,
+                          cx + overlay->padX, cy + overlay->padY,
+                          overlay->cellW - overlay->padX * 2,
+                          overlay->cellH - overlay->padY * 2);
+       }
 
-      if(overlay->apps[i].icon) {
-         PutIcon(overlay->apps[i].icon, overlay->pixmap,
-                 colors[COLOR_MENU_FG],
-                 cx + (overlay->cellW - overlay->iconSize) / 2,
-                 cy + APPS_CELL_PAD,
-                 overlay->iconSize, overlay->iconSize);
-      }
+       if(overlay->apps[i].icon) {
+          PutIcon(overlay->apps[i].icon, overlay->pixmap,
+                  colors[COLOR_MENU_FG],
+                  cx + (overlay->cellW - overlay->iconSize) / 2,
+                  cy + overlay->padY,
+                  overlay->iconSize, overlay->iconSize);
+       }
 
-      ty = cy + APPS_CELL_PAD + overlay->iconSize + APPS_CELL_PAD;
+       ty = cy + overlay->padY + overlay->iconSize + overlay->padY;
       if(overlay->apps[i].name) {
          strW = GetStringWidth(FONT_MENU, overlay->apps[i].name);
          tx = cx + (overlay->cellW - strW) / 2;
