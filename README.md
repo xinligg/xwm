@@ -24,12 +24,13 @@ the following libraries:
 Installation
 ------------------------------------------------------------------------------
 
- 0. For building from the git repository, run "./autogen.sh".
- 1. Run "./configure --help" for configuration options.
- 2. Run "./configure [options]"
- 3. Run "make" to build XWM.
- 4. Run "make install" to install XWM.  Depending on where you are installing
-    XWM, you may need to perform this step as root ("sudo make install").
+  1. Run "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release" to configure the
+     build.  Run "cmake -LH build" to list the available feature options
+     (e.g. "-DENABLE_PANGO=OFF").
+  2. Run "cmake --build build" to build XWM.
+  3. Run "cmake --install build" to install XWM.  Depending on where you are
+     installing XWM, you may need to perform this step as root
+     ("sudo cmake --install build").
 
 Arch Linux
 ------------------------------------------------------------------------------

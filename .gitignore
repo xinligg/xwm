@@ -1,6 +1,15 @@
-Makefile*
-ABOUT-NLS
-xwm
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CPackConfig.cmake
+CPackSourceConfig.cmake
+install_manifest.txt
+config.h
+Makefile
+compile_commands.json
+
+po/*.mo
 
 *.lo
 *.o
@@ -10,4 +19,3 @@ xwm
 *.so
 *.so.*
 *.dylib
-

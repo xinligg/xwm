@@ -10,7 +10,7 @@
 #ifndef XWM_H
 #define XWM_H
 
-#include "../config.h"
+#include "config.h"
 
 #ifndef MAKE_DEPEND
 
