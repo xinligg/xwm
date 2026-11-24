@@ -17,6 +17,9 @@
 #include "desktop.h"
 #include "dock.h"
 #include "icon.h"
+#ifndef DISABLE_LOCK
+#  include "lock.h"
+#endif
 #include "binding.h"
 #include "move.h"
 #include "place.h"
@@ -712,6 +715,11 @@ void ProcessBinding(MouseContextType context, ClientNode *np,
     case ACTION_AT:
       StartWindowWalk();
       FocusAt(key.extra);
+      break;
+    case ACTION_LOCK:
+#ifdef USE_PAM
+      ShowLockScreen();
+#endif
       break;
    default:
       break;

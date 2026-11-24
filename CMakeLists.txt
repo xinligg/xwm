@@ -28,6 +28,7 @@ option(ENABLE_XRENDER  "build with the XRender extension"     ON)
 option(ENABLE_SHAPE    "build with the shape extension"       ON)
 option(ENABLE_XMU      "build with Xmu support"               ON)
 option(ENABLE_XINERAMA "build with Xinerama support"          ON)
+option(ENABLE_PAM      "build with PAM screen lock support"   ON)
 option(ENABLE_CAIRO    "build with Cairo support (needs rsvg)" ON)
 option(ENABLE_RSVG     "build with rsvg support (needs Cairo)" ON)
 option(ENABLE_NLS      "build with native language support"   ON)
@@ -517,6 +518,30 @@ if(ENABLE_XINERAMA)
 endif()
 
 ############################################################################
+# Check if PAM support (the screen lock) was requested and available.
+############################################################################
+set(enable_pam FALSE)
+if(ENABLE_PAM)
+   xwm_find(PAM pam security/pam_appl.h pam)
+   if(PAM_FOUND)
+      xwm_probe(security/pam_appl.h pam_start HAVE_PAM_LIB
+         "${PAM_INCLUDE_DIRS}" "${PAM_LIBRARIES}")
+      if(HAVE_PAM_LIB)
+         set(enable_pam TRUE)
+         set(USE_PAM TRUE)
+         list(APPEND XWM_LIBRARIES ${PAM_LIBRARIES})
+         list(APPEND XWM_LINK_DIRS ${PAM_LIBRARY_DIRS})
+      endif()
+   endif()
+   if(NOT enable_pam)
+      message(WARNING "unable to use PAM, screen lock disabled")
+   endif()
+endif()
+if(NOT enable_pam)
+   set(DISABLE_LOCK TRUE)
+endif()
+
+############################################################################
 # Confirm dialogs and debug mode.
 ############################################################################
 set(enable_confirm ${ENABLE_CONFIRM})
@@ -553,7 +578,7 @@ set(XWM_SOURCES
    src/confirm.c src/cursor.c src/debug.c src/default.c src/desktop.c
    src/dock.c src/event.c src/error.c src/font.c src/grab.c src/gradient.c
    src/group.c src/help.c src/hint.c src/icon.c src/image.c src/lex.c
-   src/main.c src/match.c src/menu.c src/misc.c src/move.c src/outline.c
+   src/lock.c src/main.c src/match.c src/menu.c src/misc.c src/move.c src/outline.c
    src/pager.c src/parse.c src/place.c src/popup.c src/render.c
    src/resize.c src/rootmenu.c src/screen.c src/settings.c src/spacer.c
    src/swallow.c src/taskbar.c src/timing.c src/tray.c src/traybutton.c
@@ -672,6 +697,7 @@ message(STATUS "    Pango:    ${enable_pango}")
 message(STATUS "    Shape:    ${enable_shape}")
 message(STATUS "    Xmu:      ${enable_xmu}")
 message(STATUS "    Xinerama: ${enable_xinerama}")
+message(STATUS "    PAM:      ${enable_pam}")
 message(STATUS "    NLS:      ${ENABLE_NLS}")
 message(STATUS "    Debug:    ${enable_debug}")
 message(STATUS "")

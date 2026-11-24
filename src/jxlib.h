@@ -71,6 +71,8 @@
 
 #define JXAllowEvents( a, b, c ) JFUNC3(XAllowEvents, a, b, c)
 
+#define JXBell( a, b ) JFUNC2(XBell, a, b)
+
 #define JXChangeProperty( a, b, c, d, e, f, g, h ) \
    JFUNC8(XChangeProperty, a, b, c, d, e, f, g, h)
 
@@ -163,6 +165,8 @@
 
 #define JXFlush( a ) JFUNC1(XFlush, a)
 
+#define JXForceScreenSaver( a, b ) JFUNC2(XForceScreenSaver, a, b)
+
 #define JXFree( a ) JFUNC1(XFree, a)
 
 #define JXFreeColors( a, b, c, d, e ) JFUNC5(XFreeColors, a, b, c, d, e)
@@ -231,6 +235,9 @@
 #define JXKillClient( a, b ) JFUNC2(XKillClient, a, b)
 
 #define JXLoadQueryFont( a, b ) JFUNC2(XLoadQueryFont, a, b)
+
+#define JXLookupString( a, b, c, d, e ) \
+   JFUNC5(XLookupString, a, b, c, d, e)
 
 #define JXMapRaised( a, b ) JFUNC2(XMapRaised, a, b)
 

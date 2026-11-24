@@ -17,6 +17,9 @@
 #include "command.h"
 #include "desktop.h"
 #include "menu.h"
+#ifndef DISABLE_LOCK
+#  include "lock.h"
+#endif
 
 typedef struct ActionNode {
    char *action;
@@ -195,6 +198,11 @@ void ProcessActionRelease(struct ActionNode *actions,
             } else if(!strcmp(ap->action, "showdesktop")) {
                ShowDesktop();
             }
+#ifdef USE_PAM
+            else if(!strcmp(ap->action, "lock")) {
+               ShowLockScreen();
+            }
+#endif
          }
          return;
       }

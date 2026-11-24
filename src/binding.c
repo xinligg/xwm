@@ -306,6 +306,7 @@ char ShouldGrab(ActionType action)
    case ACTION_MAXV:
    case ACTION_MAXH:
    case ACTION_RESTORE:
+   case ACTION_LOCK:
       return 1;
    default:
       return 0;

@@ -162,6 +162,8 @@
 
    <Key mask="A" key="Tab">nextstacked</Key>
    <Key mask="A" key="F4">close</Key>
+   <!-- Super+l: use the built-in PAM screen lock -->
+   <Key mask="M" key="l">lock</Key>
    <!--   <Key mask="A" key="#">desktop#</Key> -->
    <Key mask="A" key="F1">root:3</Key>
    <Key mask="A" key="F2">exec:fbrun</Key>

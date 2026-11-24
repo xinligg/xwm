@@ -55,6 +55,7 @@ static const StringMappingType ACTION_MAP[] = {
    { "fullscreen",            ACTION_FULLSCREEN    },
    { "ldesktop",              ACTION_LDESKTOP      },
    { "left",                  ACTION_LEFT          },
+   { "lock",                  ACTION_LOCK          },
    { "maxbottom",             ACTION_MAXBOTTOM     },
    { "maxh",                  ACTION_MAXH          },
    { "maximize",              ACTION_MAX           },

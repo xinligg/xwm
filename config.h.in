@@ -64,6 +64,7 @@
 
 /* Features. */
 #cmakedefine DISABLE_CONFIRM 1
+#cmakedefine DISABLE_LOCK 1
 #cmakedefine USE_ICONS 1
 #cmakedefine USE_PNG 1
 #cmakedefine USE_JPEG 1
@@ -75,6 +76,7 @@
 #cmakedefine USE_SHAPE 1
 #cmakedefine USE_XMU 1
 #cmakedefine USE_XINERAMA 1
+#cmakedefine USE_PAM 1
 #cmakedefine USE_CAIRO 1
 #cmakedefine USE_RSVG 1
 #cmakedefine USE_XUTF8 1

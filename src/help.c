@@ -38,6 +38,9 @@ void DisplayCompileOptions(void)
 #ifdef ENABLE_NLS
           "nls "
 #endif
+#ifdef USE_PAM
+          "pam "
+#endif
 #ifdef USE_PANGO
           "pango "
 #endif
