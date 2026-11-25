@@ -19,7 +19,7 @@
    <Tray x="0" y="-1" height="36">
 
       <!-- Additional AppsButton attribute: label -->
-      <AppsButton icon="xwm.png" label="Apps" popup="All applications"/>
+      <AppsButton icon="xwm.png" popup="All applications"/>
 
       <!-- Additional Pager attributes; width, height -->
       <Pager/>
@@ -35,7 +35,8 @@
       </Swallow>
 
       <Clock></Clock>
-      <TrayButton icon="shutdown.png" label="Menu" >root:3</TrayButton>
+      <!-- Additional TrayButton attribute: label -->
+      <TrayButton icon="shutdown.png">root:3</TrayButton>
 
    </Tray>
 
@@ -122,9 +123,9 @@
            contained within a Desktop tag to give a specific background
            for that desktop.
 	   "command", "gradient", "image", "scale", "solid", "tile"
-
-      <Background type="image">/usr/share/backgrounds/default.png</Background>
        -->
+
+      <Background type="image">/usr/share/backgrounds/xwm-default-starry-wallpaper.png</Background>
 
    </Desktops>
 

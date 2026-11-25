@@ -658,6 +658,8 @@ install(PROGRAMS data/x-file-manager data/x-editor
    DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES contrib/xwm.png contrib/shutdown.png
    DESTINATION ${CMAKE_INSTALL_DATADIR}/pixmaps)
+install(FILES contrib/xwm-default-starry-wallpaper.png
+   DESTINATION ${CMAKE_INSTALL_DATADIR}/backgrounds)
 
 ############################################################################
 # Uninstall target (the old "make uninstall").
