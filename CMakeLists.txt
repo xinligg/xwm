@@ -656,7 +656,7 @@ install(FILES data/xwm.desktop
    DESTINATION ${CMAKE_INSTALL_DATADIR}/xsessions)
 install(PROGRAMS data/x-file-manager data/x-editor
    DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES contrib/xwm.png
+install(FILES contrib/xwm.png contrib/shutdown.png
    DESTINATION ${CMAKE_INSTALL_DATADIR}/pixmaps)
 
 ############################################################################

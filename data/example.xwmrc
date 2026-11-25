@@ -8,8 +8,6 @@
         <Program label=" 虚拟终端">x-terminal-emulator</Program>
         <Program label=" 文件管理器">x-file-manager</Program>
         <Program label=" 文本编辑器">x-editor</Program>
-        <Program label=" 网络浏览器">x-www-browser</Program>
-        <Program label=" 虚拟机软件">virt-manager</Program>
       <Separator/>
 	<Restart label="重启配置" icon="restart.png"/>
         <Exit label="立即退出" confirm="true" icon="quit.png"/>
@@ -37,7 +35,7 @@
       </Swallow>
 
       <Clock></Clock>
-      <TrayButton icon="xwm.png" label="Menu" >root:3</TrayButton>
+      <TrayButton icon="shutdown.png" label="Menu" >root:3</TrayButton>
 
    </Tray>
 
