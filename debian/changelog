@@ -1,3 +1,9 @@
+xwm (1.1.0) unstable; urgency=medium
+
+  * Add PAM screenlock support
+
+ -- xinli <xinligg@gmail.com>  Wed, 25 Nov 2026 23:25:11 +0800
+
 xwm (1.0.0-3) unstable; urgency=medium
 
   * Use pango for layout.

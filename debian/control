@@ -15,7 +15,8 @@ Build-Depends: debhelper-compat (= 12),
                libxinerama-dev,
                libxmu-dev,
                libxpm-dev,
-               libxrender-dev
+               libxrender-dev,
+               libpam0g-dev
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
 Homepage: https://gitee.com/xinligg/xwm
