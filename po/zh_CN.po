@@ -6,6 +6,8 @@ msgstr ""
 "Project-Id-Version: xwm 1.0.0\n"
 "Report-Msgid-Bugs-To: xinligg@gmail.com\n"
 "POT-Creation-Date: 2024-03-10 20:48+0800\n"
+"PO-Revision-Date: 2026-11-26 14:30+0800\n"
+"Last-Translator: taotieren <admin@taotieren.com>\n"
 "Language-Team: \n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
@@ -80,18 +82,18 @@ msgid "exec failed: (%s) %s"
 msgstr "执行失败：(%s) %s"
 
 #: src/command.c:155
-#, fuzzy
+
 msgid "could not create pipe"
-msgstr "无法加载字体：%s"
+msgstr "无法创建管道"
 
 #: src/command.c:161
 msgid "could not set O_NONBLOCK"
-msgstr ""
+msgstr "无法设置 O_NONBLOCK"
 
 #: src/command.c:210
 #, c-format
 msgid "timeout: %s did not complete in %u milliseconds"
-msgstr ""
+msgstr "超时：%s 未在 %u 毫秒内完成"
 
 #: src/confirm.c:69
 msgid "OK"
@@ -120,16 +122,16 @@ msgstr "无法获取系统托盘选择"
 #: src/error.c:22
 #, c-format
 msgid "XWM: error: "
-msgstr ""
+msgstr "XWM：错误："
 
 #: src/error.c:51
 #, c-format
 msgid "XWM: warning: "
-msgstr ""
+msgstr "XWM：警告："
 
 #: src/error.c:77
 msgid "display is already managed"
-msgstr ""
+msgstr "显示器已被管理"
 
 #: src/font.c:138 src/font.c:174
 #, c-format
@@ -147,36 +149,36 @@ msgstr "空的 Font 标签"
 
 #: src/group.c:119
 msgid "invalid group class"
-msgstr ""
+msgstr "无效的组类别"
 
 #: src/group.c:130
 msgid "invalid group name"
-msgstr ""
+msgstr "无效的组名称"
 
 #: src/group.c:141
-#, fuzzy
+
 msgid "invalid group type"
-msgstr "无效的背景图片格式：\"%s\""
+msgstr "无效的组类型"
 
 #: src/group.c:152
-#, fuzzy
+
 msgid "invalid group machine"
-msgstr "无效操作：\"%s\""
+msgstr "无效的组主机名"
 
 #: src/group.c:345
 #, c-format
 msgid "invalid group desktop: %d"
-msgstr ""
+msgstr "无效的组桌面：%d"
 
 #: src/image.c:147
 #, c-format
 msgid "unrecognized extension for \"%s\", expected \"%s\""
-msgstr ""
+msgstr "无法识别 \"%s\" 的扩展名，应为 \"%s\""
 
 #: src/image.c:234
 #, c-format
 msgid "could not create read struct for PNG image: %s"
-msgstr ""
+msgstr "无法为 PNG 图片创建读取结构体：%s"
 
 #: src/image.c:247
 #, c-format
@@ -186,7 +188,7 @@ msgstr "读取 PNG 图像时发生错误：%s"
 #: src/image.c:255
 #, c-format
 msgid "could not create info struct for PNG image: %s"
-msgstr ""
+msgstr "无法为 PNG 图片创建信息结构体：%s"
 
 #: src/lex.c:201
 #, c-format
@@ -233,108 +235,108 @@ msgid "out of memory"
 msgstr "内存不足"
 
 #: src/parse.c:268
-#, fuzzy, c-format
+#, c-format
 msgid "could not open %s"
-msgstr "无法加载字体：%s"
+msgstr "无法打开 %s"
 
 #: src/parse.c:278
-#, fuzzy, c-format
+#, c-format
 msgid "could not open %s or %s"
-msgstr "无法加载字体：%s"
+msgstr "无法打开 %s 或 %s"
 
 #: src/parse.c:297
 #, c-format
 msgid "include depth (%d) exceeded"
-msgstr ""
+msgstr "include 深度（%d）超出限制"
 
 #: src/parse.c:441
-#, fuzzy, c-format
+#, c-format
 msgid "invalid start tag: %s"
-msgstr "无效的设置：\"%s\""
+msgstr "无效的起始标签：%s"
 
 #: src/parse.c:833
-#, fuzzy, c-format
+#, c-format
 msgid "invalid include: %s"
-msgstr "无效的设置：\"%s\""
+msgstr "无效的 include：%s"
 
 #: src/parse.c:919
-#, fuzzy
+
 msgid "no action specified for Key"
-msgstr "key 或 keycode 均未被指定给 Key"
+msgstr "未为 Key 指定操作"
 
 #: src/parse.c:926
-#, fuzzy, c-format
+#, c-format
 msgid "invalid Key action: \"%s\""
-msgstr "无效操作：\"%s\""
+msgstr "无效的 Key 操作：\"%s\""
 
 #: src/parse.c:952
-#, fuzzy
+
 msgid "no action specified for Mouse"
-msgstr "key 或 keycode 均未被指定给 Key"
+msgstr "未为 Mouse 指定操作"
 
 #: src/parse.c:957
-#, fuzzy, c-format
+#, c-format
 msgid "invalid Mouse action: \"%s\""
-msgstr "无效操作：\"%s\""
+msgstr "无效的 Mouse 操作：\"%s\""
 
 #: src/parse.c:963
-#, fuzzy, c-format
+#, c-format
 msgid "invalid Mouse context: \"%s\""
-msgstr "无效操作：\"%s\""
+msgstr "无效的 Mouse 上下文：\"%s\""
 
 #: src/parse.c:984
-#, fuzzy, c-format
+#, c-format
 msgid "invalid text alignment: \"%s\""
-msgstr "无效的托盘垂直对齐：\"%s\""
+msgstr "无效的文本对齐：\"%s\""
 
 #: src/parse.c:1072
 msgid "no include file specified"
-msgstr ""
+msgstr "未指定 include 文件"
 
 #: src/parse.c:1083
-#, fuzzy, c-format
+#, c-format
 msgid "could not process include: %s"
-msgstr "无法加载字体：%s"
+msgstr "无法处理 include：%s"
 
 #: src/parse.c:1087
-#, fuzzy, c-format
+#, c-format
 msgid "could not open included file: %s"
-msgstr "无法加载字体：%s"
+msgstr "无法打开包含的文件：%s"
 
 #: src/parse.c:1734
-#, fuzzy, c-format
+#, c-format
 msgid "invalid value for 'enabled': \"%s\""
-msgstr "无效操作：\"%s\""
+msgstr "无效的 'enabled' 值：\"%s\""
 
 #: src/parse.c:1881
-#, fuzzy, c-format
+#, c-format
 msgid "invalid Group Option: %s"
-msgstr "无效操作：\"%s\""
+msgstr "无效的 Group 选项：%s"
 
 #: src/parse.c:1896
-#, fuzzy, c-format
+#, c-format
 msgid "invalid decorations: %s"
-msgstr "无效操作：\"%s\""
+msgstr "无效的装饰样式：%s"
 
 #: src/parse.c:1958
 #, c-format
 msgid "%s is empty"
-msgstr ""
+msgstr "%s 为空"
 
 #: src/parse.c:1965
-#, fuzzy, c-format
+#, c-format
 msgid "invalid %s: \"%s\""
-msgstr "无效操作：\"%s\""
+msgstr "无效的 %s：\"%s\""
 
 #: src/parse.c:1983
-#, fuzzy, c-format
+#, c-format
 msgid "invalid value for %s: \"%s\""
-msgstr "%s 含无效标签：%s"
+msgstr "%s 的无效值：\"%s\""
 
 #: src/parse.c:2053 src/parse.c:2070 src/parse.c:2099
-#, fuzzy
+
 msgid "no value specified"
-msgstr "背景图片未定义"
+msgstr "未指定值"
 
 #: src/parse.c:2058 src/parse.c:2075
 #, c-format
@@ -347,9 +349,9 @@ msgid "invalid opacity: %s"
 msgstr "无效的透明度：\"%s\""
 
 #: src/parse.c:2125
-#, fuzzy, c-format
+#, c-format
 msgid "invalid layer: %s"
-msgstr "无效的透明度：\"%s\""
+msgstr "无效的层：%s"
 
 #: src/parse.c:2146
 #, c-format
@@ -375,7 +377,7 @@ msgstr "确认吗？"
 
 #: src/swallow.c:85
 msgid "cannot swallow a client with no name"
-msgstr ""
+msgstr "无法吞并没有名称的客户端"
 
 #: src/taskbar.c:483 src/winmenu.c:48
 msgid "Close"
@@ -400,9 +402,9 @@ msgid "invalid maxwidth for TaskList: %s"
 msgstr "无效的任务列表最大宽度：%s"
 
 #: src/taskbar.c:1014
-#, fuzzy, c-format
+#, c-format
 msgid "invalid height for TaskList: %s"
-msgstr "无效的任务列表最大宽度：%s"
+msgstr "无效的任务列表高度：%s"
 
 #: src/traybutton.c:89
 #, c-format
