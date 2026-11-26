@@ -11,6 +11,14 @@ include(CheckIncludeFile)
 include(CheckSymbolExists)
 include(GNUInstallDirs)
 
+# GNUInstallDirs keeps CMAKE_INSTALL_SYSCONFDIR relative ("etc"). With prefix=/usr
+# that installs config into /usr/etc, while CMAKE_INSTALL_FULL_SYSCONFDIR (used by
+# SYSTEM_CONFIG below) already resolves to /etc. Normalize the install destination
+# to match unless the packager supplied an explicit value (e.g. Debian passes /etc).
+if(CMAKE_INSTALL_PREFIX STREQUAL "/usr" AND CMAKE_INSTALL_SYSCONFDIR STREQUAL "etc")
+  set(CMAKE_INSTALL_SYSCONFDIR "/etc")
+endif()
+
 find_package(PkgConfig QUIET)
 
 ############################################################################
